@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ular Tangga – HTML/CSS/JS</title>
+  <meta name="description" content="Game Ular Tangga. HTML + CSS + JavaScript Vanilla. Tanpa library." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header__row">
+      <h1 class="brand" aria-label="Ular Tangga">🐍 Ular Tangga</h1>
+      <nav class="header__actions" aria-label="Kontrol global">
+        <button id="btnNew" class="btn btn--ghost" title="Game Baru (N)">Game Baru</button>
+        <button id="btnSettings" class="btn btn--ghost" title="Pengaturan">Pengaturan</button>
+        <button id="btnTutorial" class="btn btn--primary" title="Tutorial (T)">Tutorial</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main container">
+    <section class="board-wrap" aria-label="Papan Ular Tangga">
+      <!-- Layer board + overlay ular/tangga -->
+      <div id="board" class="board" role="grid" aria-label="Papan 10 x 10"></div>
+      <svg id="linksLayer" class="links-layer" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+      <!-- Token layer -->
+      <div id="tokensLayer" class="tokens-layer" aria-hidden="false" aria-label="Pion pemain"></div>
+    </section>
+
+    <aside class="hud" aria-label="Panel status dan kontrol">
+      <div class="hud__section">
+        <h2 class="hud__title">Giliran</h2>
+        <div id="turnBox" class="turn-box" aria-live="polite"></div>
+      </div>
+
+      <div class="hud__section">
+        <h2 class="hud__title">Dadu</h2>
+        <div class="dice-area">
+          <div id="dice" class="dice" role="img" aria-label="Dadu">1</div>
+          <button id="btnRoll" class="btn btn--primary" title="Kocok Dadu (Enter/Space)">Kocok Dadu</button>
+          <div id="diceLive" class="sr-only" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="hud__section">
+        <h2 class="hud__title">Notifikasi</h2>
+        <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+      </div>
+
+      <div class="hud__section">
+        <h2 class="hud__title">Info</h2>
+        <ul id="stats" class="stats"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Dialog: Tutorial -->
+  <dialog id="dlgTutorial" class="dialog">
+    <form method="dialog" class="dialog__body">
+      <header class="dialog__header">
+        <h2>📖 Tutorial Ular Tangga</h2>
+      </header>
+      <div class="dialog__content">
+        <ol class="tutorial-list">
+          <li><strong>Cara Menang:</strong> Mendarat tepat di petak 100.</li>
+          <li><strong>Angka 6:</strong> Jalan sesuai angka dan <em>dapat giliran lagi</em>.</li>
+          <li><strong>Ular/Tangga:</strong> Mendarat di awal <em>tangga</em> langsung naik; di kepala <em>ular</em> langsung turun.</li>
+        </ol>
+        <pre class="ascii">
+Start 🟢 1 → 2 → 3
+             ⤴️ tangga 4 → 14
+Ular 😱 17 → 7 
+        </pre>
+        <div class="grid grid--2">
+          <button id="btnGuided" class="btn btn--primary" value="guided">Mulai Tur Panduan</button>
+          <button id="btnDemo" class="btn">Putar Contoh</button>
+        </div>
+      </div>
+      <footer class="dialog__footer">
+        <button class="btn btn--ghost">Tutup</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Settings -->
+  <dialog id="dlgSettings" class="dialog">
+    <form id="settingsForm" method="dialog" class="dialog__body">
+      <header class="dialog__header">
+        <h2>⚙️ Pengaturan</h2>
+      </header>
+      <div class="dialog__content">
+        <fieldset class="field">
+          <label for="playerCount">Jumlah Pemain (1–4)</label>
+          <input id="playerCount" name="playerCount" type="number" min="1" max="4" value="2" />
+        </fieldset>
+        <div id="playersConfig" class="players-config"></div>
+
+        <fieldset class="field field--row">
+          <label class="switch">
+            <input id="soundToggle" type="checkbox" checked />
+            <span>Suara</span>
+          </label>
+          <label class="switch">
+            <input id="themeToggle" type="checkbox" />
+            <span>Tema Terang</span>
+          </label>
+        </fieldset>
+      </div>
+      <footer class="dialog__footer">
+        <button class="btn btn--primary" value="save">Simpan</button>
+        <button class="btn btn--ghost">Batal</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Overlay untuk Guided Tour -->
+  <div id="tourMask" class="tour-mask" hidden></div>
+  <div id="tourTip" class="tour-tip" hidden role="dialog" aria-live="polite"></div>
+
+  <footer class="app-footer">
+    <div class="container">Made with ❤️ — Tanpa library. Shortcut: <kbd>N</kbd> (Game Baru), <kbd>T</kbd> (Tutorial).</div>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
